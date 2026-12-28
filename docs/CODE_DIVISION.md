@@ -5,8 +5,8 @@
 > - **Nam (TV2):** Lõi âm thanh **`audio/` (`DspSessionEffects`, `AudioEngine` Session 0, `EqForegroundService`, `ContextProfileResolver`, `EqStateHolder`)**, **Tab 2 (`ui/eq/`)** và **Đo gu A/B 10 bước (`ui/soundtest/`)**.
 > - **Long (TV3):** **Tab 3 Kho lưu & Cloud (`ui/presets/`)** và lõi **`AI & Preset` (`PresetCatalog.kt` + `AiEqAdvisor.kt` + `GeminiEqClient.kt` + `GeminiRemoteConfig.kt` + logic `AiPresetDialog.kt`)**.
 >
-> **Nguyên tắc bắt buộc (INT1449):**
-> 1. Cả 3 thành viên **tự viết cả Giao diện (`.xml`) và Logic (`.kt`)** đúng module được phân công, dùng **ViewBinding** để tự sửa được trong **30 giây** khi bảo vệ.
+> **Nguyên tắc thực hiện:**
+> 1. Cả 3 thành viên **tự viết cả Giao diện (`.xml`) và Logic (`.kt`)** đúng module được phân công, dùng **ViewBinding**.
 > 2. **Tách lớp độc lập phần âm thanh (`audio/`) theo Hướng 1 (`audioSessionId = 0`):** Các màn hình UI chỉ đọc/ghi qua `EqStateHolder` và gọi `AudioEngine`, không can thiệp chi tiết Session ID bên dưới.
 
 ---
@@ -26,13 +26,7 @@ smart-auto-eq/
 │   ├── APP_SPEC_SMART_AUTO_EQ.md             # Đặc tả UI/UX & 8 trạng thái màn hình (đồng bộ bản hoàn thiện)
 │   ├── CODE_DIVISION.md                      # File này — cấu trúc thư mục & phân công Minh/Nam/Long
 │   ├── UI_DESIGN_SPEC.md                     # Đặc tả chuẩn hóa Soft Stone Studio
-│   ├── DEMO_VS_ANDROID_AUDIT.md              # Đối chiếu chi tiết demo HTML vs code Android
-│   ├── TONG_HOP_BAO_CAO_SOUNDIFF.md          # Tổng hợp 8 mục báo cáo Word & chiến lược ôn bảo vệ
-│   ├── KICH_BAN_CODE_THEO_LUOT.md            # Kịch bản phát triển theo từng lượt commit
-│   ├── GHI_CHU_KIEN_THUC_UI_MINH.md          # Sổ tay bảo vệ Minh (TV1)
-│   ├── GHI_CHU_KIEN_THUC_AUDIO_NAM.md        # Sổ tay bảo vệ Nam (TV2)
-│   ├── GHI_CHU_KIEN_THUC_CLOUD_AI_LONG.md    # Sổ tay bảo vệ Long (TV3)
-│   └── gemini.md                             # Roadmap nâng cấp tương lai
+│   └── DEMO_VS_ANDROID_AUDIT.md              # Đối chiếu chi tiết demo HTML vs code Android
 ├── scripts/
 │   ├── sync_autoeq_catalog.py                # Script đồng bộ danh mục AutoEq 6.033 mẫu
 │   └── fetch_headphone_photos.py             # Script hỗ trợ lấy ảnh mẫu
@@ -113,7 +107,7 @@ smart-auto-eq/
             └── presets/
                 ├── PresetsFragment.kt        # [Long] Tab 3: Folder theo tai nghe, icon sóng động trái, tự ẩn bàn phím tránh đè blur
                 ├── PresetFoldersAdapter.kt   # [Long] Adapter DiffUtil hiển thị thư mục & preset
-                ├── PresetVaultViewModel.kt   # [Long] ViewModel quản lý kho preset, nhớ appliedId, tự kết nối ngầm & xem lại read-only sau Clear Data
+                ├── PresetVaultViewModel.kt   # [Long] ViewModel quản lý kho preset, nhớ appliedId, tự kết nối ngầm & khôi phục quyền chủ qua deviceSecretHash
                 ├── PresetStore.kt            # [Long] Lưu/đọc preset, mã SND- máy, custom sync code & applied_preset_id (SharedPreferences)
                 ├── PresetCodec.kt            # [Long] Mã hóa / giải mã dữ liệu preset
                 ├── SavedPreset.kt            # [Long] Model preset đã lưu & matches() dung sai float 0.05f
@@ -145,8 +139,8 @@ smart-auto-eq/
   - `data/HeadphoneRepository.kt`: Nạp nền 6.033 mẫu tai nghe từ `assets/autoeq_headphones.json`, lọc theo phân loại (`Tất cả`, `Nhét tai`, `TWS`, `Chụp tai`) & sắp xếp `A–Z / Z–A`, ánh xạ 3 ảnh studio PNG tách nền Light/Dark.
   - `data/AiPromptContext.kt` & nâng cấp UI `AI & Preset`: Đóng gói ngữ cảnh tai nghe/môi trường + 5-band dB + 4 chip gợi ý thích ứng VI/EN.
   - `ui/device/DeviceFragment.kt`, `FinderDragContainers.kt`, `HeroRevealImageView.kt`, `HeadphoneAdapter.kt`, `fragment_device.xml`: Hero showcase (`32sp` `autoSize`), `HeroRevealImageView` quét màu từ dưới lên, `FinderPeekLayout`/`FinderSheetLayout` kéo mở/thu gọn `1:1` từ mọi vùng & re-anchor đỉnh danh sách, giữ tọa độ ảnh & switch khi cắm/rút tai nghe.
-- **Tài liệu & Báo cáo:** Chủ trì **Báo cáo Word**, tổng hợp ảnh chụp máy thật và **Slide thuyết trình bảo vệ**.
-- **Bảo vệ 30s:** `SoundiffViewInflater` khóa font tránh ROM OEM, `FinderDragContainers` + `HeroRevealImageView` kéo thả & quét màu `1:1`, `MainActivity` xử lý blur + `KEY_SELECTED_TAB` + IME modal ngắn.
+- **Tài liệu & Báo cáo:** Chủ trì **Báo cáo Word**, tổng hợp ảnh chụp máy thật và **Slide thuyết trình**.
+- **Trọng tâm kỹ thuật:** `SoundiffViewInflater` khóa font tránh ROM OEM, `FinderDragContainers` + `HeroRevealImageView` kéo thả & quét màu `1:1`, `MainActivity` xử lý blur + `KEY_SELECTED_TAB` + IME modal ngắn.
 
 ### Thành viên 2 — **Nam (`TV2`)** | Nhánh `feat/audio-nam`
 - **Lõi âm thanh (`audio/`):**
@@ -154,11 +148,11 @@ smart-auto-eq/
 - **Tab 2 & Đo A/B (`ui/eq/` + `ui/soundtest/`):**
   - `EqFragment.kt`, `EqCurveView.kt`, `VerticalFaderSeekBar.kt`, `fragment_eq.xml`: Công tắc `AUTO-EQ ↔ ORIGINAL` đồng bộ Tab 1, **làm mờ blur toàn vùng `tab2_eq_body` (`RenderEffect` API 31+)** khi bật Profile tự động kèm thẻ chuyển nhanh về `Tùy chỉnh`, Cơ bản (3 thẻ cân chiều cao) ↔ Nâng cao (5 fader dọc `1:1` + `BassBoost` + `Virtualizer`), đồ thị Bezier chuyển mượt `200ms`.
   - `SoundTestActivity.kt` + `SoundTestAudioPlayer.kt` + `SoundTestCalculator.kt` + `activity_sound_test.xml`: Trắc nghiệm Đo gu A/B 10 bước (`-12..+12 dB`) bypass Session 0, `volumeControlStream = STREAM_MUSIC`, ghi đè sạch kết quả vào `EqStateHolder`.
-- **Bảo vệ 30s:** Vì sao MP3 import dùng `LocalPcmPlayer` thay vì Compressed Offload, giữ `EqForegroundService` luôn sống kèm `AudioPlaybackCallback` & Notification 4 môi trường (`RemoteViews` + `PendingIntent`), `DynamicsProcessing` + Limiter `-0.5 dB`, `EqCurveView` Bezier & `SoundTestCalculator`.
+- **Trọng tâm kỹ thuật:** Vì sao MP3 import dùng `LocalPcmPlayer` thay vì Compressed Offload, giữ `EqForegroundService` luôn sống kèm `AudioPlaybackCallback` & Notification 4 môi trường (`RemoteViews` + `PendingIntent`), `DynamicsProcessing` + Limiter `-0.5 dB`, `EqCurveView` Bezier & `SoundTestCalculator`.
 
 ### Thành viên 3 — **Long (`TV3`)** | Nhánh `feat/cloud-long`
 - **Tab 3 (`ui/presets/`):**
   - `PresetsFragment.kt`, `PresetFoldersAdapter.kt`, `PresetVaultViewModel.kt`, `PresetStore.kt`, `SavedPreset.kt`, `CloudPresetRepository.kt`, `fragment_presets.xml`: Gom Preset thành **Folder theo tai nghe** với sắc nâu/cam nâu & sóng động `MiniWaveView`, **nhớ bền `applied_preset_id`**, **tải/gộp từ Sync Code & Share Code không ghi đè mã cá nhân**, đồng bộ real-time Cloud Firestore (`ownerUid`), tự ẩn bàn phím tránh kẹt blur khi mở Đổi mã Sync.
 - **Đan xen Tab 2 (`AI & Preset` — phối hợp cùng Minh):**
   - `data/PresetCatalog.kt` + `AiEqAdvisor.kt` + `GeminiEqClient.kt` + `GeminiRemoteConfig.kt` + `AiPresetDialog.kt`: Bộ 8 Preset Wavelet, gọi Gemini REST API (`gemini-helium` với `thinkingLevel = "minimal"` + chuỗi fallback JSON Schema, đọc key từ Firestore `appConfig/ai` fallback `BuildConfig`), bảng Trước → Sau 5 dải ngang đối chiếu đúng `baselineGainsDb` & Fallback từ khóa Offline.
-- **Bảo vệ 30s:** `addSnapshotListener()` + `downloadVaultPresets()`, lưu `applied_preset_id` với dung sai float `0.05f`, `GeminiRemoteConfig` đọc `appConfig/ai`, Structured Output của `GeminiEqClient` (`gemini-helium`) và đồng nhất `baselineGainsDb`.
+- **Trọng tâm kỹ thuật:** `addSnapshotListener()` + `downloadVaultPresets()`, lưu `applied_preset_id` với dung sai float `0.05f`, `GeminiRemoteConfig` đọc `appConfig/ai`, Structured Output của `GeminiEqClient` (`gemini-helium`) và đồng nhất `baselineGainsDb`.

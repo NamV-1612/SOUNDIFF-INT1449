@@ -32,3 +32,10 @@ captures/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local report & screenshot artifacts (not tracked in repo)
+docs/INT1449_BaoCao_Nhom1_HoanThien*
+docs/handoff.md
+docs/screenshots/
+docs/soundiff_presentation.html
+__pycache__/

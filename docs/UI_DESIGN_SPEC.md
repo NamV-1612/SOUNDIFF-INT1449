@@ -4,7 +4,7 @@
 >
 > - **Mốc đồng bộ code:** nhánh `main` commit `f93abbf` (đã gộp đủ `feat/ui-minh` `803fab4`, `feat/audio-nam` `a0c2e49`, `feat/cloud-long` `2f96121`).
 > - **Mục tiêu Phần I:** Hệ thống thẩm mỹ, triết lý Surface, Color Tokens thực tế, Typography 3 lớp offline và Motion Curves phục vụ báo cáo / thuyết trình bảo vệ.
-> - **Mục tiêu Phần II–IV:** Đặc tả chính xác cấu trúc View, kích thước `dp`/`sp`, Wave Cap `34dp`, Global Mini-Player dùng chung 3 tab, `PlayerDrawerBottomSheet`, 15 layout XML và luồng 8 màn hình / popup đã triển khai.
+> - **Mục tiêu Phần II–IV:** Đặc tả chính xác cấu trúc View, kích thước `dp`/`sp`, Wave Cap `34dp`, Global Mini-Player dùng chung 3 tab, `PlayerDrawerBottomSheet`, 17 layout XML và luồng 8 màn hình / popup đã triển khai.
 > - **Mục tiêu Phần V:** Đặc tả 3 Profile Ngữ cảnh riêng cho `6.033` tai nghe AutoEq, trạng thái **11 hạng mục đồng bộ đã hoàn tất**, và **Danh sách tồn đọng sau kiểm thử thực tế (Backlog)** để nhóm xử lý tiếp ở lượt sửa kế tiếp.
 
 ---
